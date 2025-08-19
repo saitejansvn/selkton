@@ -1,0 +1,22 @@
+<div class="sidebar" [ngClass]="{ 'showSidebar': isSidebarVisible, 'hideSidebar': !isSidebarVisible }" [@fadeInOut]>
+    <ul>
+      <li>
+        <a routerLink="/dashboard" routerLinkActive="active" >
+          <span class="menu-icon material-icons">dashboard</span>
+          <span class="menu-text">Dashboard</span>
+          <!-- (click)="toggleSubmenu()"
+           <span class="sub-menu-icon" [ngClass]="{ 'sub-menu-open': isSubmenuOpen }">
+            <mat-icon>{{ isSubmenuOpen ? 'keyboard_arrow_down' : 'keyboard_arrow_right' }}</mat-icon>
+          </span>
+        -->         
+        </a>
+        <!-- Sub-menu for Dashboard with left padding
+         *ngIf="isSubmenuOpen" class="sub-menu"
+        -->
+        <ul>
+          <li><a routerLink="/customerInfo" routerLinkActive="active"><span class="menu-icon material-icons">person</span>Customers </a></li>
+        </ul>
+      </li>  
+    </ul>
+  </div>
+

@@ -1,0 +1,72 @@
+<div class="container">
+    <div class="card">
+        <div class="card-header">
+            <div class="row">
+                <div class="col-md-4">
+                    <h4>Customers List</h4>
+                </div>
+                <div class="col-md-4">
+
+                </div>
+
+                <div class="col-md-4">
+                    <button class="btn btn-primary cButton"  routerLink="/addCustomer" routerLinkActive="active">
+                        <span class="menu-icon material-icons">person_add</span> &nbsp;
+                       Create
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div class="card-body">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Customer Id</th>
+                        <th>Sur Name</th>
+                        <th>First Name</th>
+                        <th>Middle Name</th>
+                        <th>Last Name</th>
+                        <th>Created By</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>C01-1</td>
+                        <td>Nimmagadda</td>
+                        <td>Sri</td>
+                        <td>Sai</td>
+                        <td>Teja</td>
+                        <td>Sai Teja</td>
+                        <td><span> 
+                            <a [routerLink]="['/addCustomer', 1]">
+                                <mat-icon>edit</mat-icon>
+                            </a></span>&nbsp; 
+                          <a  style=" cursor: pointer;" data-bs-toggle="modal" data-bs-target="#staticBackdrop">
+                            <mat-icon>delete</mat-icon>
+                          </a>   
+                          </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+   
+
+    <div class="modal fade" id="staticBackdrop" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+        <div class="modal-dialog">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h1 class="modal-title fs-5" id="staticBackdropLabel">Delete Customer</h1>
+              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+              Are you sure you want to delete customer?
+            </div>
+            <div class="modal-footer">  
+              <button type="button" class="btn btn-primary">Ok</button>
+              <button type="button" class="btn btn-danger" data-bs-dismiss="modal">Cancel</button>
+            </div>
+          </div>
+        </div>
+      </div>

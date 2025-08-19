@@ -1,0 +1,12 @@
+<div class="app-header"  *ngIf="router.url !== '/' && router.url !== '/sign-up' && router.url!=='/forgot-password' && router.url!=='/reset-password' ">
+  <app-header></app-header>
+</div>
+<div class="container"  *ngIf="router.url !== '/' && router.url !== '/sign-up' && router.url!=='/forgot-password'  && router.url!=='/reset-password'">
+  <app-sidenav></app-sidenav>
+</div>
+<div class="content" [ngClass]="isSidebarVisible ? 'with-sidebar' : 'without-sidebar'" 
+     *ngIf="!(router.url === '/' || router.url === '/sign-up' || router.url ==='/forgot-password' || router.url ==='/reset-password')">
+  <router-outlet></router-outlet>
+</div>
+
+<router-outlet *ngIf="router.url === '/' || router.url === '/sign-up' ||  router.url ==='/forgot-password' ||router.url ==='/reset-password'"></router-outlet>

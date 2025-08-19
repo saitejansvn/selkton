@@ -1,0 +1,122 @@
+<div class="container">
+    <div class="card">
+        <div class="card-header">
+            <h4>{{ isEdit ? 'Edit Customer' : 'Create Customer' }}</h4>
+        </div>
+        <div class="card-body">
+            <form name="form" #f="ngForm" (ngSubmit)="f.form.valid && submit(form) ">
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label class="myLabel">Sur Name</label>
+                            <input type="text" class="form-control" name="surName" [(ngModel)]="form.surName" required
+                                #surName="ngModel" [ngClass]="{ 'is-invalid': f.submitted && surName.errors }" />
+                            <div *ngIf="f.submitted && surName.errors" class="invalid-feedback">
+                                <div *ngIf="surName.errors['required']">SurName is required</div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label class="myLabel">First Name</label>
+                            <input type="text" class="form-control" name="firstName" [(ngModel)]="form.firstName"
+                                required #firstName="ngModel"
+                                [ngClass]="{ 'is-invalid': f.submitted && firstName.errors }" />
+                            <div *ngIf="f.submitted && firstName.errors" class="invalid-feedback">
+                                <div *ngIf="firstName.errors['required']">FirstName is required</div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label class="myLabel">Middle Name</label>
+                            <input type="text" class="form-control" name="middleName" [(ngModel)]="form.middleName"
+                                #middleName="ngModel" />
+
+                        </div>
+
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label class="myLabel">Last Name</label>
+                            <input type="text" class="form-control" name="LastName" [(ngModel)]="form.LastName" required
+                                #LastName="ngModel" [ngClass]="{ 'is-invalid': f.submitted && LastName.errors }" />
+                            <div *ngIf="f.submitted && LastName.errors" class="invalid-feedback">
+                                <div *ngIf="LastName.errors['required']">LastName is required</div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label class="myLabel">Primary Contact</label>
+                            <input type="text" class="form-control" name="primaryContanct"
+                                [(ngModel)]="form.primaryContanct" #primaryContanct="ngModel" required
+                                [ngClass]="{ 'is-invalid': f.submitted && primaryContanct.errors }" />
+                            <div *ngIf="f.submitted && primaryContanct.errors" class="invalid-feedback">
+                                <div *ngIf="primaryContanct.errors['required']">PrimaryContanct is required</div>
+                            </div>
+
+                        </div>
+
+                    </div>
+                    <div class="col-md-6">
+
+                        <div class="form-group">
+                            <label class="myLabel">Primary Email</label>
+                            <input type="text" class="form-control" name="primaryEmail" [(ngModel)]="form.primaryEmail"
+                                #primaryEmail="ngModel" required
+                                [ngClass]="{ 'is-invalid': f.submitted && primaryEmail.errors }" />
+                            <div *ngIf="f.submitted && primaryEmail.errors" class="invalid-feedback">
+                                <div *ngIf="primaryEmail.errors['required']">PrimaryEmail is required</div>
+                            </div>
+
+                        </div>
+
+
+
+
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label class="myLabel">Secondary Contact</label>
+                            <input type="text" class="form-control" name="secondaryContanct"
+                                [(ngModel)]="form.secondaryContanct" #secondaryContanct="ngModel" />
+
+                        </div>
+
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label class="myLabel">Secondary Email</label>
+                            <input type="text" class="form-control" name="secondaryEmail"
+                                [(ngModel)]="form.secondaryEmail" #secondaryEmail="ngModel" />
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6">
+                    </div>
+                    <div class="col-md-6">
+                        <button type="button" class="btn btn-primary cButton" routerLink="/customerInfo"
+                            routerLinkActive="active">Cancel</button>
+                        <button type="submit" class="btn btn-primary cButton" *ngIf="!isEdit">Create</button>
+                        <button type="submit" class="btn btn-primary cButton" *ngIf="isEdit">Update</button>
+                    </div>
+
+
+
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
